@@ -386,6 +386,42 @@ footer{
             </optgroup>
           </select>
         </div>
+        <!-- Ukraine delivery -->
+        <div id="delivery-ua" style="display:none;">
+          <div class="form-group">
+            <label>Служба доставки</label>
+            <select id="f-ua-service" onchange="onUaServiceChange()">
+              <option value="">— Оберіть —</option>
+              <option value="Nova Poshta">Нова Пошта</option>
+              <option value="Ukrposhta">Укрпошта</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Місто</label>
+            <input type="text" id="f-ua-city" placeholder="напр. Київ">
+          </div>
+          <div class="form-group">
+            <label id="f-ua-point-label">Номер відділення або адреса</label>
+            <input type="text" id="f-ua-point" placeholder="напр. відділення №5, або вулиця і будинок">
+            <p class="delivery-note">Доставка протягом 1–2 тижнів.</p>
+          </div>
+        </div>
+        <!-- Address delivery (other countries) -->
+        <div id="delivery-intl" style="display:none;">
+          <div class="form-group">
+            <label>Адреса</label>
+            <input type="text" id="f-intl-street" placeholder="Вулиця, будинок, квартира">
+          </div>
+          <div class="form-group">
+            <label>Місто</label>
+            <input type="text" id="f-intl-city">
+          </div>
+          <div class="form-group">
+            <label>Поштовий індекс</label>
+            <input type="text" id="f-intl-zip">
+            <p class="delivery-note">Адресна доставка відстежуваною поштою. Доставка протягом 1–2 тижнів.</p>
+          </div>
+        </div>
         <div class="form-group">
           <label>Розмір рукавичок</label>
           <select id="f-size" required>
@@ -409,19 +445,7 @@ footer{
         </div>
         <div class="form-group">
           <label>Телефон</label>
-          <input type="tel" id="f-phone" placeholder="+380 00 000 0000">
-        </div>
-        <!-- Доставка по Україні -->
-        <div class="form-group" id="delivery-ua" style="display:none;">
-          <label>Нова Пошта / Укрпошта — відділення або адреса</label>
-          <input type="text" id="f-address-ua" placeholder="напр. Нова Пошта, Київ, відділення №5">
-          <p class="delivery-note">Можна вказати номер відділення або адресу для доставки додому.</p>
-        </div>
-        <!-- Міжнародна доставка -->
-        <div class="form-group" id="delivery-intl" style="display:none;">
-          <label>Адреса доставки</label>
-          <input type="text" id="f-address-intl" placeholder="Вулиця, місто, поштовий індекс">
-          <p class="delivery-note">Міжнародні замовлення відправляються відстежуваною поштою.</p>
+          <input type="tel" id="f-phone" required placeholder="+380 00 000 0000">
         </div>
         <div class="form-group">
           <label>Коментар до замовлення (необов'язково)</label>
@@ -536,9 +560,17 @@ function submitOrder(e) {
   if (!cart.length) return;
 
   const country = document.getElementById('f-country').value;
-  const address = country === 'Ukraine'
-    ? document.getElementById('f-address-ua').value
-    : document.getElementById('f-address-intl').value;
+  const v = id => document.getElementById(id).value.trim();
+  let address, city, deliveryService;
+  if (country === 'Ukraine') {
+    deliveryService = v('f-ua-service');
+    city = v('f-ua-city');
+    address = deliveryService + ', ' + city + ', ' + v('f-ua-point');
+  } else {
+    deliveryService = 'Address delivery';
+    city = v('f-intl-city');
+    address = v('f-intl-street') + ', ' + city + ', ' + v('f-intl-zip') + ', ' + country;
+  }
   const orderData = {
     name: document.getElementById('f-name').value,
     email: document.getElementById('f-email').value,
@@ -546,6 +578,8 @@ function submitOrder(e) {
     country,
     size: document.getElementById('f-size').value,
     address,
+    deliveryService,
+    city,
     comment: document.getElementById('f-comment').value,
     items: cart,
     lang: 'ua',
@@ -609,27 +643,34 @@ function submitOrder(e) {
   });
 }
 
+function setReq(ids, on) {
+  ids.forEach(id => { document.getElementById(id).required = on; });
+}
+
 function onCountryChange() {
   const country = document.getElementById('f-country').value;
   const ua = document.getElementById('delivery-ua');
   const intl = document.getElementById('delivery-intl');
-  const addrUa = document.getElementById('f-address-ua');
-  const addrIntl = document.getElementById('f-address-intl');
-  if (country === 'Ukraine') {
-    ua.style.display = 'block';
-    intl.style.display = 'none';
-    addrUa.required = true;
-    addrIntl.required = false;
-  } else if (country) {
-    ua.style.display = 'none';
-    intl.style.display = 'block';
-    addrUa.required = false;
-    addrIntl.required = true;
+  const uaIds = ['f-ua-service', 'f-ua-city', 'f-ua-point'];
+  const intlIds = ['f-intl-street', 'f-intl-city', 'f-intl-zip'];
+  const isUA = country === 'Ukraine';
+  const isOther = !!country && !isUA;
+  ua.style.display = isUA ? 'block' : 'none';
+  intl.style.display = isOther ? 'block' : 'none';
+  setReq(uaIds, isUA);
+  setReq(intlIds, isOther);
+}
+
+function onUaServiceChange() {
+  const service = document.getElementById('f-ua-service').value;
+  const label = document.getElementById('f-ua-point-label');
+  const input = document.getElementById('f-ua-point');
+  if (service === 'Ukrposhta') {
+    label.textContent = 'Індекс відділення або адреса';
+    input.placeholder = 'напр. 01001, або вулиця і будинок';
   } else {
-    ua.style.display = 'none';
-    intl.style.display = 'none';
-    addrUa.required = false;
-    addrIntl.required = false;
+    label.textContent = 'Номер відділення або адреса';
+    input.placeholder = 'напр. відділення №5, або вулиця і будинок';
   }
 }
 
