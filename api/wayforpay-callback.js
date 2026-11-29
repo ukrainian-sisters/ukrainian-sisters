@@ -93,13 +93,13 @@ function buyerEmail(d) {
     <p>Ми отримали вашу оплату <b>${esc(d.amount)} ${esc(d.currency)}</b>.<br>
        Номер замовлення: <b>${esc(d.orderReference)}</b></p>
     ${table}
-    <p>Ми зв'яжемося з вами щодо доставки найближчим часом.
-       50% від кожного продажу підтримує місію БО «Українські Сестри».</p>
+    <p>Доставка протягом 1–2 тижнів. Якщо знадобляться уточнення, ми зв'яжемося з вами.
+       50% вартості кожної пари іде на підтримку БО «Українські Сестри».</p>
     <hr style="border:none;border-top:1px solid #ddd;margin:20px 0">
     <p>We've received your payment of <b>${esc(d.amount)} ${esc(d.currency)}</b>.<br>
        Order number: <b>${esc(d.orderReference)}</b></p>
-    <p>We'll be in touch about delivery shortly.
-       50% of every sale supports the mission of Ukrainian Sisters.</p>
+    <p>Delivery within 1–2 weeks. We'll be in touch if we need any details.
+       50% of the price of every pair goes to Ukrainian Sisters.</p>
     <p style="margin-top:24px">Ukrainian Sisters: The Brand<br>
        <a href="https://www.instagram.com/ukrainiansisters_thebrand/">@ukrainiansisters_thebrand</a></p>
   </div>`;
