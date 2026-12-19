@@ -401,8 +401,8 @@ footer{
             <input type="text" id="f-ua-city" placeholder="e.g. Kyiv">
           </div>
           <div class="form-group">
-            <label id="f-ua-point-label">Branch number or address</label>
-            <input type="text" id="f-ua-point" placeholder="e.g. branch №5, or street and building">
+            <label id="f-ua-point-label">Nova Poshta branch (number)</label>
+            <input type="text" id="f-ua-point" placeholder="e.g. 5">
             <p class="delivery-note">Delivery within 1–2 weeks.</p>
           </div>
         </div>
@@ -565,7 +565,9 @@ function submitOrder(e) {
   if (country === 'Ukraine') {
     deliveryService = v('f-ua-service');
     city = v('f-ua-city');
-    address = deliveryService + ', ' + city + ', ' + v('f-ua-point');
+    const point = v('f-ua-point').replace(/^№\s*/, '');
+    address = (deliveryService === 'Ukrposhta' ? 'Укрпошта' : 'Нова Пошта') + ', ' + city + ', ' +
+      (deliveryService === 'Ukrposhta' ? 'індекс ' : 'відділення/поштомат №') + point;
   } else {
     deliveryService = 'Address delivery';
     city = v('f-intl-city');
@@ -666,11 +668,11 @@ function onUaServiceChange() {
   const label = document.getElementById('f-ua-point-label');
   const input = document.getElementById('f-ua-point');
   if (service === 'Ukrposhta') {
-    label.textContent = 'Post office index or address';
-    input.placeholder = 'e.g. 01001, or street and building';
+    label.textContent = 'Ukrposhta branch (index)';
+    input.placeholder = 'e.g. 01001';
   } else {
-    label.textContent = 'Branch number or address';
-    input.placeholder = 'e.g. branch №5, or street and building';
+    label.textContent = 'Nova Poshta branch (number)';
+    input.placeholder = 'e.g. 5';
   }
 }
 
