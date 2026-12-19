@@ -401,8 +401,8 @@ footer{
             <input type="text" id="f-ua-city" placeholder="напр. Київ">
           </div>
           <div class="form-group">
-            <label id="f-ua-point-label">Номер відділення або адреса</label>
-            <input type="text" id="f-ua-point" placeholder="напр. відділення №5, або вулиця і будинок">
+            <label id="f-ua-point-label">Відділення Нової Пошти (номер)</label>
+            <input type="text" id="f-ua-point" placeholder="напр. 5">
             <p class="delivery-note">Доставка протягом 1–2 тижнів.</p>
           </div>
         </div>
@@ -565,7 +565,9 @@ function submitOrder(e) {
   if (country === 'Ukraine') {
     deliveryService = v('f-ua-service');
     city = v('f-ua-city');
-    address = deliveryService + ', ' + city + ', ' + v('f-ua-point');
+    const point = v('f-ua-point').replace(/^№\s*/, '');
+    address = (deliveryService === 'Ukrposhta' ? 'Укрпошта' : 'Нова Пошта') + ', ' + city + ', ' +
+      (deliveryService === 'Ukrposhta' ? 'індекс ' : 'відділення/поштомат №') + point;
   } else {
     deliveryService = 'Address delivery';
     city = v('f-intl-city');
@@ -666,11 +668,11 @@ function onUaServiceChange() {
   const label = document.getElementById('f-ua-point-label');
   const input = document.getElementById('f-ua-point');
   if (service === 'Ukrposhta') {
-    label.textContent = 'Індекс відділення або адреса';
-    input.placeholder = 'напр. 01001, або вулиця і будинок';
+    label.textContent = 'Відділення Укрпошти (індекс)';
+    input.placeholder = 'напр. 01001';
   } else {
-    label.textContent = 'Номер відділення або адреса';
-    input.placeholder = 'напр. відділення №5, або вулиця і будинок';
+    label.textContent = 'Відділення Нової Пошти (номер)';
+    input.placeholder = 'напр. 5';
   }
 }
 
