@@ -1,11 +1,22 @@
-/* Донати через LiqPay. Підпис створює /api/liqpay; якщо він недоступний, відкриваємо загальну сторінку LiqPay. */
-// false: відкривати звичайну сторінку LiqPay. Увімкніть true, коли LiqPay розблокує магазин (помилка shop_blocked, 22.12.2026).
-var LIQPAY_SIGNED = false;
+/* Донати. METHOD: куди ведуть кнопки.
+   'bank'    – до банківських реквізитів на сторінці «Як допомогти»
+   'mono'    – до банки monobank із вибраною сумою
+   'liqpay'  – до LiqPay (увімкнути, коли LiqPay зніме блокування shop_blocked від 22.12.2026) */
+var METHOD = 'bank';
+var MONO_JAR = 'https://send.monobank.ua/jar/7r2gEFTx3v';
+
+(function () {
+  if (METHOD !== 'bank') return;
+  // без карткової оплати вибір суми не потрібен
+  var s = document.createElement('style');
+  s.textContent = '#donate-widget,.liqpay-mini .lp-mini-label~:not(button){display:none!important;}';
+  document.head.appendChild(s);
+})();
 
 function startDonation(amount, description) {
   var en = document.documentElement.lang === 'en';
-  var fallback = 'https://www.liqpay.ua/' + (en ? 'en' : 'uk') + '/checkout/i31849357741';
-  if (!LIQPAY_SIGNED) { location.href = fallback; return; }
+  if (METHOD === 'bank') { location.href = (en ? '/en' : '') + '/help#bank-details'; return; }
+  if (METHOD === 'mono') { location.href = MONO_JAR + '?a=' + encodeURIComponent(amount) + '&t=' + encodeURIComponent(description || ''); return; }
   fetch('/api/liqpay', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -25,5 +36,5 @@ function startDonation(amount, description) {
     });
     document.body.appendChild(f);
     f.submit();
-  }).catch(function () { location.href = fallback; });
+  }).catch(function () { location.href = (en ? '/en' : '') + '/help#bank-details'; });
 }

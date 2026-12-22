@@ -631,6 +631,7 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
 #lp-custom{min-width:0;width:100%;}
 @media(max-width:860px){.donate-card-body{padding:24px 18px!important;}.intl-grid{grid-template-columns:1fr;}.intl-card{padding:22px 18px;}}
 </style>
+<script src="/donate.js"></script>
 </head>
 <body>
 
@@ -763,7 +764,7 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
     Безпечна оплата через LiqPay · Visa, Mastercard, Apple Pay, Google Pay
   </div>
 </div>
-          <div class="bank-details">
+          <div class="bank-details" id="bank-details" style="scroll-margin-top:100px">
             <h4>Реквізити у гривні (UAH)</h4>
             <div class="bank-row"><span>Організація</span><span>БО «Українські сестри»</span><button type="button" class="cp" data-copy="БО «Українські сестри»" aria-label="Копіювати: Організація">Копіювати</button></div>
             <div class="bank-row"><span>ЄДРПОУ</span><span>45381881</span><button type="button" class="cp" data-copy="45381881" aria-label="Копіювати: ЄДРПОУ">Копіювати</button></div>
@@ -1222,7 +1223,6 @@ document.querySelectorAll('.amount-btn').forEach(btn => {
 </style>
 
 
-<script src="/donate.js"></script>
 <script>
 // ── LiqPay Simple Redirect Integration ──────────────────────
 let selectedAmount = 100;
