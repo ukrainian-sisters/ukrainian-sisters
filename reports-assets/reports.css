@@ -1,7 +1,7 @@
 :root{--blue:#24396F;--blue-light:#EDF0F7;--blue-mid:#3D5A9E;--pink:#C94774;--pink-light:#FBEAF0;--pink-dark:#9B2F52;--orange:#D78320;--cream:#FDF8F6;--bg:#FBF0F4;--charcoal:#1C1822;--muted:#72606A;--border:rgba(201,71,116,.16);--serif:'Cormorant Garamond',serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--charcoal);font-size:16px;line-height:1.7}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--charcoal);font-size:16px;line-height:1.7;font-variant-numeric:lining-nums}
 a{color:var(--pink-dark)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue-mid);outline-offset:3px;border-radius:6px}
 .top{position:sticky;top:0;z-index:20;background:rgba(251,240,244,.97);border-bottom:1px solid var(--border);padding:0 6%;min-height:68px;display:flex;align-items:center;gap:24px}
@@ -47,12 +47,12 @@ h3{font-size:18px;line-height:1.35;margin-bottom:6px}
 .total small{display:block;font:600 15px 'Nunito',sans-serif;color:var(--muted);margin-bottom:4px}
 .row{padding:14px 0;border-top:1px solid var(--border)}
 .row p{display:flex;justify-content:space-between;gap:20px;font-weight:600}
-.row p span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row p span:last-child{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 .bar{height:10px;background:var(--pink-light);border-radius:5px;margin-top:8px}
 .bar i{display:block;height:100%;min-width:4px;border-radius:5px;background:var(--pink)}
 table{border-collapse:collapse;width:100%;max-width:920px;margin-top:12px}
 td{padding:12px 0;border-top:1px solid var(--border)}
-td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 .note{font-size:14px;color:var(--muted);margin-top:18px;max-width:70ch}
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px 40px}
 .projects div{border-top:2px solid var(--pink);padding-top:16px}
