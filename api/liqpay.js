@@ -10,12 +10,14 @@ module.exports = function handler(req, res) {
   if (!PUB || !PRIV) return res.status(500).json({ error: 'Keys not configured' });
   let b = req.body || {};
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch(e) { b = {}; } }
+  const amount = Math.round(Number(b.amount || 100) * 100) / 100;
+  if (!(amount >= 1 && amount <= 1000000)) return res.status(400).json({ error: 'Invalid amount' });
   const params = {
     public_key: PUB, version: '3', action: 'pay',
-    amount: String(b.amount || '100'), currency: 'UAH',
-    description: b.description || 'Донат - Українські сестри',
+    amount: String(amount), currency: 'UAH',
+    description: String(b.description || '').slice(0, 200) || 'Донат - Українські сестри',
     order_id: b.order_id || ('us_' + Date.now()),
-    language: 'uk',
+    language: b.language === 'en' ? 'en' : 'uk',
     result_url: process.env.RESULT_URL || 'https://ukrainiansisters.com/',
   };
   const data = Buffer.from(JSON.stringify(params)).toString('base64');

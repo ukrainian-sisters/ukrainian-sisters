@@ -524,7 +524,7 @@
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
       </a>
     </div>
-    <a href="https://ukrainiansisters.com/en/donate-page/" class="nav-donate">Donate</a>
+    <a href="/en/help#donate" class="nav-donate">Donate</a>
     <a class="nav-lang" href="projects.html">УКР</a>
   </div>
 </nav>
@@ -871,25 +871,10 @@
 
   function donateMiniBtn(id, description) {
     var amount = miniAmounts[id] || 200;
-    LiqPayCheckout.init({
-      data: btoa(JSON.stringify({
-        version: 3,
-        public_key: "i90366854959",
-        action: "pay",
-        amount: amount,
-        currency: "UAH",
-        description: "Donation: " + description,
-        order_id: "proj_" + id + "_" + Date.now()
-      })),
-      signature: "",
-      embedTo: "#liqpay_checkout",
-      language: "en",
-      mode: "popup"
-    });
+    startDonation(amount, 'Project support: ' + description);
   }
 </script>
-<div id="liqpay_checkout"></div>
-<script src="https://static.liqpay.ua/libjs/checkout.js" async></script>
+<script src="/donate.js"></script>
 
 </body>
 </html>

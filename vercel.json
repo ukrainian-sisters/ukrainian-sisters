@@ -53,6 +53,8 @@
     { "src": "^/refund/?$", "dest": "/refund.html" },
     { "src": "^/the-brand/?$", "dest": "/the-brand.html" },
     { "src": "^/found-hers/?$", "dest": "/found-hers.html" },
+    { "src": "^/donate\\.js$", "dest": "/donate.js" },
+    { "src": "^/en/donate(-page)?/?$", "dest": "/help_en.html" },
     { "src": "^/donate/?$", "dest": "/help.html" },
     { "src": "^/donate-page/?$", "dest": "/help.html" }
   ]

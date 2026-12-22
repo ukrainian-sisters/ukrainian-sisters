@@ -1192,9 +1192,9 @@ document.querySelectorAll('.amount-btn').forEach(btn => {
 </style>
 
 
+<script src="/donate.js"></script>
 <script>
 // ── LiqPay Simple Redirect Integration ──────────────────────
-const LIQPAY_CHECKOUT = 'https://www.liqpay.ua/en/checkout/i31849357741';
 let selectedAmount = 100;
 
 function selectAmount(val, el) {
@@ -1220,13 +1220,13 @@ function donatMain() {
   const custom = document.getElementById('lp-custom');
   if (custom && custom.value) selectedAmount = parseInt(custom.value) || selectedAmount;
   if (!selectedAmount || selectedAmount < 1) return;
-  window.open(LIQPAY_CHECKOUT + '?amount=' + selectedAmount + '&currency=UAH', '_blank');
+  startDonation(selectedAmount, 'Charitable donation to Ukrainian Sisters');
 }
 
 // Mini widget for project cards
 function donateMini(projectName, amount) {
   const amt = amount || 200;
-  window.open(LIQPAY_CHECKOUT + '?amount=' + amt + '&currency=UAH&description=' + encodeURIComponent('Підтримати: ' + projectName), '_blank');
+  startDonation(amt, 'Support: ' + projectName);
 }
 
 // Amount selector for mini buttons
@@ -1241,7 +1241,7 @@ function selectMiniAmount(projectId, val, el) {
 function donateMiniBtn(projectId, projectName) {
   const wrap = document.getElementById('mini-' + projectId);
   const amt = (wrap && wrap.dataset.amount) ? wrap.dataset.amount : 200;
-  window.open(LIQPAY_CHECKOUT + '?amount=' + amt + '&currency=UAH&description=' + encodeURIComponent('Підтримати: ' + projectName), '_blank');
+  startDonation(amt, 'Support: ' + projectName);
 }
 </script>
 
