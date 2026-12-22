@@ -613,6 +613,11 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
   .gallery-wide { grid-column: span 1; }
 }
 
+.lang-btn{text-decoration:none;}
+#latest-month{margin-top:14px;font-size:13px;}
+#latest-month .nums{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;}
+#latest-month .nums b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1;color:var(--pink);}
+#latest-month .nums span{color:var(--muted);}
 </style>
 </head>
 <body>
@@ -621,11 +626,11 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
 <nav>
   <a href="/" class="nav-logo"><div style="width:100%;height:100%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="32" height="32" style="stroke:var(--blue);fill:none;stroke-width:1.5;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div></a>
   <ul class="nav-links">
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="news.html">News</a></li>
-    <li><a href="about.html">About us</a></li>
-    <li><a href="help.html">How to help</a></li>
-    <li><a href="transparency_en.html" class="active">Transparency</a></li>
+    <li><a href="/en/projects">Projects</a></li>
+    <li><a href="/en/news">News</a></li>
+    <li><a href="/en/about">About us</a></li>
+    <li><a href="/en/help">How to help</a></li>
+    <li><a href="/en/transparency" class="active">Transparency</a></li>
     <li><a href="/international">International cooperation</a></li>
   </ul>
   <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
@@ -635,9 +640,9 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
       <a href="https://www.facebook.com/share/1BazsYt5Mf/" class="nav-social-icon"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
     </div>
     <div class="nav-divider"></div>
-    <div class="nav-lang"><button class="lang-btn active">УКР</button><button class="lang-btn">ENG</button></div>
+    <div class="nav-lang"><a href="/transparency" class="lang-btn">УКР</a><a href="/en/transparency" class="lang-btn active">ENG</a></div>
     <div class="nav-divider"></div>
-    <a href="help.html#donate" class="btn-donate">Donate</a>
+    <a href="/en/help#donate" class="btn-donate">Donate</a>
   </div>
 </nav>
 
@@ -645,7 +650,7 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
 <div class="page-hero">
   <div class="breadcrumb"><a href="/">Home</a><span>→</span><span>Transparency</span></div>
   <h1>We are open.<br>This is our <em>principle</em>.</h1>
-  <p>«Українські сестри» вірять у повну прозорість перед донорами, партнерами та спільнотою. Тут - наші звіти, політики, нагороди, відгуки та фотоматеріали.</p>
+  <p>Ukrainian Sisters believes in full transparency with donors, partners and our community. Here you will find our reports, policies, awards, testimonials and photos.</p>
 </div>
 
 <!-- ANCHOR NAV -->
@@ -667,41 +672,37 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
 
   <div class="reports-grid">
 
-    <!-- Annual Reports -->
     <div class="report-card">
       <div class="report-card-head">
         <div class="report-icon-box" style="background:var(--pink-light);">
           <svg viewBox="0 0 24 24" style="stroke:var(--pink);"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         </div>
         <div>
-          <h3>Annual Reports</h3>
-          <p>Повний звіт за рік - фінансові показники, кількість бенефіціарок, реалізовані проєкти, партнерства і досягнення організації. У форматі PDF.</p>
+          <h3>Annual reports</h3>
+          <p>How many women we supported, which projects we ran and where the money came from. Choose a year.</p>
         </div>
       </div>
       <div class="report-card-foot">
-        <a href="https://drive.google.com/drive/folders/1M8pj0pjkfI0lkSGYJ-BFzlX_DA1HrDaI" target="_blank" class="btn-report primary">
-          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Open PDF Reports
-        </a>
+        <a href="/en/reports/2025" class="btn-report primary">2025</a>
+        <a href="/en/reports/2024" class="btn-report outline">2024</a>
+        <a href="/en/reports/2022-2023" class="btn-report outline">2022–2023</a>
+        
       </div>
     </div>
 
-    <!-- Monthly Reports -->
     <div class="report-card">
       <div class="report-card-head">
         <div class="report-icon-box" style="background:var(--blue-light);">
           <svg viewBox="0 0 24 24" style="stroke:var(--blue);"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
         <div>
-          <h3>Monthly Reports</h3>
-          <p>Короткі текстові звіти про діяльність за кожен місяць - кількість видач, заходів, нових бенефіціарів та основних подій організації.</p>
+          <h3>Monthly reports</h3>
+          <p>What we publish on Instagram every month, collected in one place.</p>
+          <div id="latest-month"></div>
         </div>
       </div>
       <div class="report-card-foot">
-        <a href="https://docs.google.com/document/d/12stzFPGlpX05aR-y_UwH8Kfpp7WheDJ5Mjbc6PnKhS0/edit?usp=drivesdk" target="_blank" class="btn-report primary">
-          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Read Reports
-        </a>
+        <a href="/en/reports/monthly" class="btn-report primary">All months</a>
       </div>
     </div>
 
@@ -1222,5 +1223,6 @@ document.addEventListener('keydown', e => {
 });
 
 </script>
+<script src="/reports-assets/monthly.js"></script>
 </body>
 </html>

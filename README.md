@@ -43,3 +43,13 @@ After saving → click **Redeploy**.
 - The private key is stored **only** in Vercel environment variables — never in code
 - `/api/liqpay` generates a secure SHA1 signature server-side
 - Payments open in a new tab via LiqPay checkout (Visa, Mastercard, Apple Pay, Google Pay)
+
+## Щомісячні звіти: як додати новий місяць
+
+1. На GitHub відкрийте `reports-assets/monthly.json` і натисніть олівець (Edit).
+2. Скопіюйте перший блок `{ ... },` і вставте його над ним.
+3. Змініть `month` (наприклад, `2026-11`), цифри, текст `uk` та `en`. В `instagram` вставте посилання на допис.
+4. Натисніть **Commit changes**. Місяць з'явиться на `/reports/monthly`, `/en/reports/monthly` і `/transparency`.
+
+Цифри пишуться без пробілів. Зайві рядки з `numbers` можна прибрати. Доступні назви:
+`people_helped`, `families_helped`, `aid_sent_kg`, `aid_received_kg`, `parcels`, `distributions`, `requests`, `registered`, `regions`, `events`, `event_participants`, `trained`, `new_partners`, `volunteers`, `donations_uah`.

@@ -1,0 +1,264 @@
+{
+  "months": [
+    {
+      "month": "2026-10",
+      "instagram": "",
+      "numbers": {
+        "families_helped": 48,
+        "people_helped": 74,
+        "aid_sent_kg": 315,
+        "events": 3,
+        "event_participants": 59
+      },
+      "uk": "Діти разом із мамами розписували брелоки з натуральної шкіри. У Парижі відбувся концерт барокової музики Dialogue baroque, де ми розповіли французькій аудиторії про підтримку соло-батьків. Провели онлайн-діалог із лікаркою-гінекологинею про жіноче здоров’я.",
+      "en": "Children and their mums painted key rings made of real leather. At the baroque concert Dialogue baroque in Paris we told a French audience about our support for solo parents. We also held an online talk with a gynaecologist on women’s health."
+    },
+    {
+      "month": "2026-09",
+      "instagram": "",
+      "numbers": {
+        "families_helped": 87,
+        "people_helped": 174,
+        "aid_sent_kg": 625,
+        "events": 2
+      },
+      "uk": "Організували видачу допомоги в селі Любимівка та майстер-клас зі свічок. На експертній зустрічі представили результати нашого дослідження про соло-батьківство.",
+      "en": "We ran an aid distribution in the village of Liubymivka and a candle-making workshop. At an expert meeting we presented the results of our research on solo parenthood."
+    },
+    {
+      "month": "2026-08",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 156,
+        "aid_received_kg": 930,
+        "aid_sent_kg": 780,
+        "events": 2,
+        "event_participants": 64
+      },
+      "uk": "Провели опитування для дослідження «Соло-батьківство в Україні: масштаб, виклики, потреби». Відповіли 561 людина.",
+      "en": "We ran the survey for our study “Solo parenthood in Ukraine: scale, challenges, needs”. 561 people responded."
+    },
+    {
+      "month": "2026-07",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 137,
+        "requests": 67,
+        "event_participants": 151
+      },
+      "uk": "Отримали грант на проєкт «Визнання гідності соло-батьківства». Команда взяла участь у запуску соціального підприємства «Смак Перемоги» та навчанні-ретриті з підтримки психічного здоров’я.",
+      "en": "We received a grant for the project “Recognising the dignity of solo parenthood”. The team helped launch the social enterprise Taste of Victory and joined a training retreat on mental health support."
+    },
+    {
+      "month": "2026-06",
+      "instagram": "",
+      "numbers": {
+        "aid_received_kg": 1360,
+        "aid_sent_kg": 1210,
+        "events": 2,
+        "trained": 2
+      },
+      "uk": "Завершили навчання з фандрейзингу та із запобігання гендерно зумовленому насильству. Відвідали три партнерські заходи, а дві волонтерки відновилися на ретриті.",
+      "en": "We completed training in fundraising and in preventing gender-based violence. We attended three partner events, and two volunteers recharged at a retreat."
+    },
+    {
+      "month": "2026-05",
+      "instagram": "",
+      "numbers": {
+        "aid_received_kg": 1600,
+        "aid_sent_kg": 1682
+      },
+      "uk": "Завершили розробку фандрейзингової стратегії й отримали підтвердження гранту. Організували майстер-клас для жінок і видачу гуманітарної допомоги. У команді з’явилася ще одна водійка.",
+      "en": "We finished our fundraising strategy and had a grant confirmed. We held a workshop for women and an aid distribution. The team also gained one more driver."
+    },
+    {
+      "month": "2026-04",
+      "instagram": "",
+      "numbers": {
+        "aid_received_kg": 5625,
+        "aid_sent_kg": 2505,
+        "requests": 42,
+        "trained": 4
+      },
+      "uk": "Провели майстер-клас і зустріч-лекцію для мам. Четверо з команди завершили навчання з фандрейзингу.",
+      "en": "We held a workshop and a talk for mums. Four team members completed fundraising training."
+    },
+    {
+      "month": "2026-03",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 923,
+        "aid_received_kg": 4260,
+        "aid_sent_kg": 3429,
+        "requests": 61,
+        "trained": 7
+      },
+      "uk": "Почали співпрацю з Центром зайнятості у 2026 році.",
+      "en": "We began our 2026 cooperation with the State Employment Centre."
+    },
+    {
+      "month": "2026-02",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 570,
+        "aid_received_kg": 4030,
+        "aid_sent_kg": 3199,
+        "requests": 29,
+        "donations_uah": 5800
+      },
+      "uk": "Отримали два гранти на загальну суму 1 555 675,90 грн.",
+      "en": "We received two grants totalling UAH 1,555,675.90."
+    },
+    {
+      "month": "2026-01",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 123,
+        "aid_received_kg": 2480,
+        "aid_sent_kg": 528,
+        "parcels": 41,
+        "requests": 41,
+        "donations_uah": 11620,
+        "volunteers": 2
+      },
+      "uk": "Почали рік разом: 41 посилка поїхала до жінок і родин, а до команди долучилися двоє волонтерів.",
+      "en": "We started the year together: 41 parcels went out to women and families, and two volunteers joined the team."
+    },
+    {
+      "month": "2025-12",
+      "instagram": "",
+      "numbers": {
+        "aid_sent_kg": 5000,
+        "donations_uah": 105443,
+        "trained": 4
+      },
+      "uk": "Отримали грант від ІСАР Єднання на продовження розробки фандрейзингової стратегії та менторський супровід. SHOR agency подарувала команді онлайн-корпоратив.",
+      "en": "ISAR Ednannia awarded us a grant to continue our fundraising strategy with mentoring. SHOR agency treated the team to an online party."
+    },
+    {
+      "month": "2025-11",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 167,
+        "aid_received_kg": 3000,
+        "donations_uah": 10320,
+        "trained": 6
+      },
+      "uk": "Завершили Клуб взаємодопомоги 2.0.",
+      "en": "We wrapped up the Mutual Support Club 2.0."
+    },
+    {
+      "month": "2025-10",
+      "instagram": "",
+      "numbers": {
+        "aid_received_kg": 1410,
+        "regions": 15,
+        "donations_uah": 5656
+      },
+      "uk": "Нам погодили грант від Центру прав людини ZMINA. Побували на Ярмарку вакансій та Фестивалі спільнот.",
+      "en": "The Human Rights Centre ZMINA approved a grant for us. We took part in a job fair and the Festival of Communities."
+    },
+    {
+      "month": "2025-09",
+      "instagram": "",
+      "numbers": {
+        "aid_received_kg": 3060,
+        "aid_sent_kg": 871,
+        "event_participants": 110,
+        "donations_uah": 10860
+      },
+      "uk": "Запустили Клуб взаємодопомоги 2.0: «Голос, Безпека та Видимість соло-мам». 26 вересня отримали відзнаку на Київському форумі волонтерів.",
+      "en": "We launched the Mutual Support Club 2.0: “Voice, Safety and Visibility of Solo Mothers”. On 26 September we received an award at the Kyiv Volunteer Forum."
+    },
+    {
+      "month": "2025-08",
+      "instagram": "",
+      "numbers": {
+        "families_helped": 314,
+        "aid_sent_kg": 1971,
+        "events": 7,
+        "donations_uah": 28241
+      },
+      "uk": "Запустили проєкт «Поруч». На видачі в Києві прийшли 256 сімей.",
+      "en": "We launched the project Poruch (“By your side”). 256 families came to our distributions in Kyiv."
+    },
+    {
+      "month": "2025-07",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 158,
+        "requests": 251,
+        "aid_sent_kg": 957
+      },
+      "uk": "Отримали грант від КримSOS на другу хвилю проєкту. А ще в нас з’явилася автівка завдяки партнерам з UA-DE e.V.",
+      "en": "CrimeaSOS gave us a grant for the second wave of our project. And we now have a car, thanks to our partners at UA-DE e.V."
+    },
+    {
+      "month": "2025-06",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 395,
+        "requests": 424,
+        "donations_uah": 4040
+      },
+      "uk": "Провели дитяче свято «День навпаки» та благодійний ярмарок до Всесвітнього дня біженця. Отримали грант від ІСАР Єднання на стратегічну сесію: 35 000 грн.",
+      "en": "We held the children’s party “Opposite Day” and a charity fair for World Refugee Day. ISAR Ednannia awarded us UAH 35,000 for a strategic session."
+    },
+    {
+      "month": "2025-05",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 656,
+        "requests": 816,
+        "distributions": 3,
+        "new_partners": 7,
+        "donations_uah": 35560,
+        "trained": 2
+      },
+      "uk": "Подія місяця: Дні Жіночої Підтримки і Турботи (ДЖПТ) у Karavan Outlet.",
+      "en": "Event of the month: the Days of Women’s Support and Care at Karavan Outlet."
+    },
+    {
+      "month": "2025-04",
+      "instagram": "",
+      "numbers": {
+        "aid_received_kg": 3961,
+        "requests": 160,
+        "distributions": 4,
+        "events": 3,
+        "new_partners": 7,
+        "trained": 6
+      },
+      "uk": "18 квітня створювали великодні прикраси разом із жінками з модульного містечка в Любимівці.",
+      "en": "On 18 April we made Easter decorations with women living in the modular settlement in Liubymivka."
+    },
+    {
+      "month": "2025-03",
+      "instagram": "",
+      "numbers": {
+        "people_helped": 351,
+        "aid_sent_kg": 2458,
+        "registered": 261,
+        "new_partners": 4,
+        "donations_uah": 9750
+      },
+      "uk": "Отримали відзнаку «Варті» від Нової пошти.",
+      "en": "We received the Varti award from Nova Poshta."
+    },
+    {
+      "month": "2025-02",
+      "instagram": "",
+      "numbers": {
+        "aid_received_kg": 5000,
+        "parcels": 274,
+        "registered": 411,
+        "events": 6,
+        "new_partners": 4,
+        "donations_uah": 6094,
+        "volunteers": 19
+      },
+      "uk": "Підтримували родини й дбали про власний ресурс: волонтерки мали зустріч для відновлення.",
+      "en": "We supported families and looked after ourselves too: our volunteers had a session to rest and recharge."
+    }
+  ]
+}

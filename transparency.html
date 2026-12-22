@@ -613,6 +613,11 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
   .gallery-wide { grid-column: span 1; }
 }
 
+.lang-btn{text-decoration:none;}
+#latest-month{margin-top:14px;font-size:13px;}
+#latest-month .nums{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;}
+#latest-month .nums b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1;color:var(--pink);}
+#latest-month .nums span{color:var(--muted);}
 </style>
 </head>
 <body>
@@ -635,7 +640,7 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
       <a href="https://www.facebook.com/share/1BazsYt5Mf/" class="nav-social-icon"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
     </div>
     <div class="nav-divider"></div>
-    <div class="nav-lang"><button class="lang-btn active">УКР</button><button class="lang-btn">ENG</button></div>
+    <div class="nav-lang"><a href="/transparency" class="lang-btn active">УКР</a><a href="/en/transparency" class="lang-btn">ENG</a></div>
     <div class="nav-divider"></div>
     <a href="help.html#donate" class="btn-donate">Донат</a>
   </div>
@@ -667,7 +672,6 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
 
   <div class="reports-grid">
 
-    <!-- Річні звіти -->
     <div class="report-card">
       <div class="report-card-head">
         <div class="report-icon-box" style="background:var(--pink-light);">
@@ -675,18 +679,17 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
         </div>
         <div>
           <h3>Річні звіти</h3>
-          <p>Повний звіт за рік - фінансові показники, кількість бенефіціарок, реалізовані проєкти, партнерства і досягнення організації. У форматі PDF.</p>
+          <p>Скільки жінок отримали підтримку, які проєкти ми провели та звідки надійшли кошти. Оберіть рік.</p>
         </div>
       </div>
       <div class="report-card-foot">
-        <a href="https://drive.google.com/drive/folders/1M8pj0pjkfI0lkSGYJ-BFzlX_DA1HrDaI" target="_blank" class="btn-report primary">
-          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Відкрити PDF звіти
-        </a>
+        <a href="/reports/2025" class="btn-report primary">2025</a>
+        <a href="/reports/2024" class="btn-report outline">2024</a>
+        <a href="/reports/2022-2023" class="btn-report outline">2022–2023</a>
+        
       </div>
     </div>
 
-    <!-- Щомісячні звіти -->
     <div class="report-card">
       <div class="report-card-head">
         <div class="report-icon-box" style="background:var(--blue-light);">
@@ -694,14 +697,12 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
         </div>
         <div>
           <h3>Щомісячні звіти</h3>
-          <p>Короткі текстові звіти про діяльність за кожен місяць - кількість видач, заходів, нових бенефіціарів та основних подій організації.</p>
+          <p>Те, що ми щомісяця публікуємо в Instagram, зібране в одному місці.</p>
+          <div id="latest-month"></div>
         </div>
       </div>
       <div class="report-card-foot">
-        <a href="https://docs.google.com/document/d/12stzFPGlpX05aR-y_UwH8Kfpp7WheDJ5Mjbc6PnKhS0/edit?usp=drivesdk" target="_blank" class="btn-report primary">
-          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Читати звіти
-        </a>
+        <a href="/reports/monthly" class="btn-report primary">Усі місяці</a>
       </div>
     </div>
 
@@ -1222,5 +1223,6 @@ document.addEventListener('keydown', e => {
 });
 
 </script>
+<script src="/reports-assets/monthly.js"></script>
 </body>
 </html>
