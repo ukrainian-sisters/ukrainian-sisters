@@ -1,7 +1,11 @@
 /* Донати через LiqPay. Підпис створює /api/liqpay; якщо він недоступний, відкриваємо загальну сторінку LiqPay. */
+// false: відкривати звичайну сторінку LiqPay. Увімкніть true, коли LiqPay розблокує магазин (помилка shop_blocked, 22.12.2026).
+var LIQPAY_SIGNED = false;
+
 function startDonation(amount, description) {
   var en = document.documentElement.lang === 'en';
   var fallback = 'https://www.liqpay.ua/' + (en ? 'en' : 'uk') + '/checkout/i31849357741';
+  if (!LIQPAY_SIGNED) { location.href = fallback; return; }
   fetch('/api/liqpay', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
