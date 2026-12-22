@@ -5,9 +5,9 @@ module.exports = function handler(req, res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const PUB = process.env.LIQPAY_PUBLIC_KEY;
+  const PUB = 'i31849357741'; // основний публічний ключ БО «Українські сестри»
   const PRIV = process.env.LIQPAY_PRIVATE_KEY;
-  if (!PUB || !PRIV) return res.status(500).json({ error: 'Keys not configured' });
+  if (!PRIV) return res.status(500).json({ error: 'Keys not configured' });
   let b = req.body || {};
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch(e) { b = {}; } }
   const amount = Math.round(Number(b.amount || 100) * 100) / 100;
