@@ -611,6 +611,10 @@ footer{background:#12101A;padding:34px 6%;display:flex;align-items:center;justif
   .partner-mou{flex-direction:column;gap:24px;}
 }
 </style>
+<style>/* меню не виштовхує перемикач мов за край екрана */
+@media(max-width:1100px){.nav-socials{display:none!important;}}
+@media(max-width:960px){.nav-links{display:none!important;}}
+</style>
 </head>
 <body>
 
@@ -1244,5 +1248,11 @@ function donateMiniBtn(projectId, projectName) {
 }
 </script>
 
+<script>
+// Перемикач мов лишає людину в тому самому розділі
+document.querySelectorAll('.nav-lang a').forEach(function (a) {
+  a.addEventListener('click', function () { a.hash = location.hash; });
+});
+</script>
 </body>
 </html>
