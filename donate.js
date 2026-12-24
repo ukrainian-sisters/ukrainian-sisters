@@ -13,10 +13,36 @@ var MONO_JAR = 'https://send.monobank.ua/jar/7r2gEFTx3v';
   document.head.appendChild(s);
 })();
 
+// Банка приймає від 10 до 29 999 грн; поза цими межами відкриваємо її без суми
+var viaMono = false;
+function monoUrl(amount, description) {
+  var a = Number(amount);
+  return MONO_JAR + '?' + (a >= 10 && a <= 29999 ? 'a=' + a + '&' : '') + 't=' + encodeURIComponent(description || '');
+}
+
+// Кнопка monobank над кожною кнопкою LiqPay, з тією самою сумою
+document.addEventListener('DOMContentLoaded', function () {
+  if (METHOD !== 'liqpay') return;
+  var en = document.documentElement.lang === 'en';
+  var s = document.createElement('style');
+  s.textContent = '.btn-mono{display:block;width:100%;background:#24396F;color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:700;margin-bottom:10px;transition:background .18s}' +
+    '.btn-mono:hover{background:#1A2A55}.btn-mono:focus-visible{outline:3px solid #3D5A9E;outline-offset:3px}' +
+    '.btn-mono.big{padding:15px;border-radius:100px;font-size:15px}.btn-mono.mini{padding:10px 16px;border-radius:8px;font-size:.9rem}';
+  document.head.appendChild(s);
+  document.querySelectorAll('#btn-donate-main,.btn-liqpay-mini').forEach(function (lp) {
+    var big = lp.id === 'btn-donate-main', m = document.createElement('button');
+    m.type = 'button';
+    m.className = 'btn-mono ' + (big ? 'big' : 'mini');
+    m.textContent = big ? (en ? 'Donate via monobank' : 'Задонатити через monobank') : (en ? 'Support via monobank' : 'Підтримати через monobank');
+    m.onclick = function () { viaMono = true; lp.onclick(); viaMono = false; };
+    lp.parentNode.insertBefore(m, lp);
+  });
+});
+
 function startDonation(amount, description) {
   var en = document.documentElement.lang === 'en';
   if (METHOD === 'bank') { location.href = (en ? '/en' : '') + '/help#bank-details'; return; }
-  if (METHOD === 'mono') { location.href = MONO_JAR + '?a=' + encodeURIComponent(amount) + '&t=' + encodeURIComponent(description || ''); return; }
+  if (METHOD === 'mono' || viaMono) { viaMono = false; location.href = monoUrl(amount, description); return; }
   fetch('/api/liqpay', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
