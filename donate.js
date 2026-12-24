@@ -2,7 +2,7 @@
    'bank'    – до банківських реквізитів на сторінці «Як допомогти»
    'mono'    – до банки monobank із вибраною сумою
    'liqpay'  – до LiqPay (увімкнути, коли LiqPay зніме блокування shop_blocked від 22.12.2026) */
-var METHOD = 'bank';
+var METHOD = 'liqpay';
 var MONO_JAR = 'https://send.monobank.ua/jar/7r2gEFTx3v';
 
 (function () {
