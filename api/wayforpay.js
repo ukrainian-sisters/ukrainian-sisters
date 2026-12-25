@@ -172,7 +172,7 @@ module.exports = async (req, res) => {
       clientPhone: phone || '',
       deliveryCity: address || '',
       language: isEn ? 'EN' : 'UA',
-      returnUrl: `https://${MERCHANT_DOMAIN}/${isEn ? 'the-brand/en' : 'the-brand'}?order=success`,
+      returnUrl: `https://${MERCHANT_DOMAIN}/api/wayforpay-return?lang=${isEn ? 'en' : 'ua'}`,
       serviceUrl: `https://${MERCHANT_DOMAIN}/api/wayforpay-callback`,
     };
 
