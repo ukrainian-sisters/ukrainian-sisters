@@ -513,6 +513,24 @@
 </style>
 </head>
 <body>
+<div id="order-success" role="status" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#1f6b3a;color:#fff;padding:18px 5vw;font-family:'Jost',sans-serif;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.25)">
+  <strong style="display:block;font-size:17px;margin-bottom:4px">✓ Thank you! Your payment was successful.</strong>
+  <span style="font-size:14px;line-height:1.5">We've sent a confirmation email with your order number. Delivery within 1–2 weeks. 50% of the price of every pair goes to Ukrainian Sisters.</span>
+  <button type="button" onclick="document.getElementById('order-success').style.display='none'" style="display:block;margin:10px auto 0;background:transparent;border:1px solid #fff;color:#fff;padding:6px 18px;cursor:pointer;font-size:13px">Close</button>
+</div>
+<script>
+(function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('order') === 'success') {
+      document.getElementById('order-success').style.display = 'block';
+      localStorage.removeItem('us_cart');
+      history.replaceState(null, '', location.pathname);
+      window.scrollTo(0, 0);
+    }
+  } catch (e) {}
+})();
+</script>
 
 <header>
   <nav class="wrap">
@@ -1098,6 +1116,5 @@ async function paySponsor(productId) {
 
 <script src="https://secure.wayforpay.com/server/pay-widget.js"></script>
 
-<script src="/contact.js"></script>
 </body>
 </html>
